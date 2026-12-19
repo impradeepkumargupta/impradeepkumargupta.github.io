@@ -407,7 +407,7 @@ export default function App() {
               <h1>Pradeep Kumar Gupta</h1>
               <p className="summary">
                 4+ years running production-grade Kubernetes on GKE for a platform serving around
-                1,000 customer nodes across 25+ projects. I build the infrastructure layer — cloud,
+                1,000 nodes across 25+ projects. I build the infrastructure layer — cloud,
                 containers, CI/CD, and work with development and application teams. Google Cloud
                 Certified Professional Cloud Architect.
               </p>
@@ -507,17 +507,14 @@ export default function App() {
                 build, test, and deployment for Java and Python applications.
               </li>
               <li>
-                Automated infrastructure provisioning and configuration management using Terraform
-                and Ansible across networking, compute, Kubernetes, databases, and storage.
+                Automated infrastructure provisioning and configuration management using Terraform across networking, compute, Kubernetes, databases, and storage.
               </li>
               <li>
-                Built centralized monitoring, alerting, and logging using ELK Stack (Elasticsearch,
-                Logstash, Kibana), Grafana, and Zabbix for platform reliability and performance
+                Built centralized monitoring, alerting, and logging using Google Cloud Logging and Monitoring, Grafana, and Zabbix for platform reliability and performance
                 optimization.
               </li>
               <li>
-                Administered Linux (RHEL) systems and networking — process/package management,
-                filesystem, permissions, and distributed-system troubleshooting.
+                Administered Linux (RHEL) systems and networking, filesystem, permissions, and distributed-system troubleshooting.
               </li>
               <li>
                 Applied DevSecOps practices — security validation and deployment standardization —
@@ -534,12 +531,12 @@ export default function App() {
             </ul>
             <div className="job-stack">
               <span className="chip">Google Cloud Platform (GCP)</span>
-              <span className="chip">AWS</span>
+              <span className="chip">GCP Services(CI/CD and artifacts (Cloud Build, Cloud Deploy, Artifact Registry), container and serverless runtimes (GKE, Cloud Run, Cloud Functions), observability (Cloud Logging, Cloud Monitoring, Cloud Trace).)</span>
               <span className="chip">Terraform</span>
               <span className="chip">Docker &amp; Kubernetes (GKE)</span>
               <span className="chip">Cloud Build · Artifactory · Cloud Deploy</span>
               <span className="chip">Git and GitHub Actions</span>
-              <span className="chip">ELK Stack (Elastic, Logstash, Kibana)</span>
+              <span className="chip">Google Cloud Logging and Monitoring</span>
               <span className="chip">Grafana and Zabbix</span>
               <span className="chip">Python and Bash Scripting</span>
               <span className="chip">Linux Systems Administration (RHEL) and Networking</span>
@@ -563,7 +560,6 @@ export default function App() {
       <ul className="skill-list">
         <li>GCP: GKE, Compute Engine, Cloud SQL</li>
         <li>Cloud Storage, IAM &amp; VPC</li>
-        <li>AWS: EC2, S3 &amp; IAM</li>
         <li>Linux: RHEL &amp; Ubuntu</li>
       </ul>
     </div>
@@ -601,10 +597,10 @@ export default function App() {
     <div className="skill-card">
       <h3>Observability &amp; Reliability</h3>
       <ul className="skill-list">
-        <li>ELK Stack: Elasticsearch, Logstash, Kibana</li>
+        <li>Google Cloud Logging and Monitoring</li>
         <li>Grafana Dashboards &amp; Alerting</li>
         <li>Zabbix Infrastructure Monitoring</li>
-        <li>Logs &amp; Incident Troubleshooting</li>
+        <li>Logs &amp; Incident Troubleshooting, Resolutions and RCA</li>
       </ul>
     </div>
 
@@ -766,7 +762,7 @@ export default function App() {
           <ul className="ach-list">
             <li>
               <strong>Production Infrastructure at Scale:</strong> Supported and operated enterprise
-              cloud infrastructure serving 1,000+ customer nodes, orchestrating 100+ containerized
+              cloud infrastructure serving 1,000+ nodes, orchestrating 100+ containerized
               microservices across Kubernetes (GKE) and Docker cluster environments.
             </li>
             <li>
@@ -789,7 +785,7 @@ export default function App() {
               GCP environments.
             </li>
             <li>
-              <strong>COMPEX Merit Scholarship:</strong> Awarded a competitive, fully funded
+              <strong>COMPEX Merit Scholarship:</strong> Awarded a fully funded
               undergraduate engineering scholarship by EdCIL India and the Embassy of India
               (Ministry of External Affairs) for outstanding academic merit.
             </li>
@@ -806,11 +802,11 @@ export default function App() {
               </div>
 
               <h2>
-                Ready to build reliable <span>cloud platforms</span> anywhere.
+                Ready to build reliable <span>Google cloud platforms and Solutions</span> anywhere.
               </h2>
 
               <p className="availability-description">
-                Open to visa-sponsored relocation and remote opportunities in Cloud DevOps,
+                Open to visa-sponsored relocation and remote worldwide opportunities in Cloud DevOps,
   Platform, and Site Reliability Engineering (SRE).
               </p>
 
