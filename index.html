@@ -3,32 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pradeep Kumar Gupta — Cloud &amp; DevOps Platform Engineer</title>
-    <meta name="description" content="Pradeep Kumar Gupta — Cloud, DevOps &amp; Platform Engineer portfolio showcasing skills in Kubernetes, GKE, Terraform, CI/CD, and Cloud Infrastructure." />
-    <meta property="og:title" content="Pradeep Kumar Gupta — Cloud &amp; DevOps Platform Engineer" />
-    <meta property="og:description" content="Pradeep Kumar Gupta — Cloud, DevOps &amp; Platform Engineer portfolio showcasing skills in Kubernetes, GKE, Terraform, CI/CD, and Cloud Infrastructure." />
+    <title>Pradeep Kumar Gupta — Google Cloud DevOps Engineer</title>
+    <meta
+      name="description"
+      content="Pradeep Kumar Gupta — Google Cloud Certified Professional Cloud Architect &amp; DevOps Engineer. GKE, Kubernetes, Terraform, CI/CD, and Platform Reliability."
+    />
+    <meta property="og:title" content="Pradeep Kumar Gupta — Google Cloud DevOps Engineer" />
+    <meta
+      property="og:description"
+      content="Google Cloud, Kubernetes &amp; GKE, Terraform, CI/CD, and Observability portfolio."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
-      (function() {
+      (function () {
         try {
           var storedTheme = localStorage.getItem('theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
+          var theme = storedTheme === 'dark' || (!storedTheme && prefersDark) ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
           } else {
-            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.classList.remove('dark');
           }
-        } catch(e) {}
+        } catch (e) {}
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

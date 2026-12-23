@@ -1,46 +1,34 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { PROFILE_PHOTO_BASE64 } from './profilePhoto';
+import { useEffect, useState } from 'react';
+import { AchievementsSection } from './components/AchievementsSection';
+import { CertificationsSection } from './components/CertificationsSection';
+import { ContactSection } from './components/ContactSection';
+import { EducationSection } from './components/EducationSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { SkillsSection } from './components/SkillsSection';
+import { NAV_ITEMS, PROFILE } from './data/portfolioData';
 
-interface FormStatus {
-  show: boolean;
-  type: 'success' | 'error';
-  title: string;
-  desc: string;
-}
+const SECTION_IDS = [...NAV_ITEMS.map((item) => item.id)];
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
       const stored = localStorage.getItem('theme');
       if (stored === 'dark' || stored === 'light') return stored;
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
+      if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
     } catch {
       // ignore storage errors
     }
     return 'light';
   });
 
-  const [activeNavId, setActiveNavId] = useState<string | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [honey, setHoney] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [formStatus, setFormStatus] = useState<FormStatus>({
-    show: false,
-    type: 'success',
-    title: '',
-    desc: '',
-  });
-  const [imgError, setImgError] = useState(false);
-
-  const statusBoxRef = useRef<HTMLDivElement>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.classList.toggle('dark', theme === 'dark');
     try {
       localStorage.setItem('theme', theme);
     } catch {
@@ -49,14 +37,11 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!window.matchMedia) return;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mediaQuery) return;
     const handleChange = (e: MediaQueryListEvent) => {
       try {
-        const userPref = localStorage.getItem('theme');
-        if (!userPref) {
-          setTheme(e.matches ? 'dark' : 'light');
-        }
+        if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light');
       } catch {
         // ignore
       }
@@ -66,994 +51,89 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionMap = [
-      { id: 'experience', navId: 'nav-link-experience' },
-      { id: 'skills', navId: 'nav-link-skills' },
-      { id: 'certs', navId: 'nav-link-certs' },
-      { id: 'education', navId: 'nav-link-education' },
-      { id: 'contact', navId: 'nav-link-contact' },
-    ];
-
     const onScrollSpy = () => {
-      const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
-      const topbar = document.getElementById('topbar');
-      const topbarHeight = topbar ? topbar.offsetHeight : 60;
-      const offsetThreshold = topbarHeight + 40;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-
-      if (scrollY < 160) {
-        setActiveNavId(null);
-        return;
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      if (scrollY < 160) return setActiveSection(null);
+      if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 60) {
+        return setActiveSection('contact');
       }
 
-      if (scrollY + windowHeight >= documentHeight - 60) {
-        setActiveNavId('nav-link-contact');
-        return;
+      const threshold = 110;
+      let found: string | null = null;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && scrollY >= el.offsetTop - threshold && scrollY < el.offsetTop - threshold + el.offsetHeight) {
+          found = id;
+          break;
+        }
       }
-
-      let foundNavId: string | null = null;
-
-      for (let i = 0; i < sectionMap.length; i++) {
-        const sec = document.getElementById(sectionMap[i].id);
-        if (sec) {
-          const secTop = sec.offsetTop - offsetThreshold;
-          const secHeight = sec.offsetHeight;
-          if (scrollY >= secTop && scrollY < secTop + secHeight) {
-            foundNavId = sectionMap[i].navId;
+      if (!found) {
+        for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+          const el = document.getElementById(SECTION_IDS[i]);
+          if (el && scrollY >= el.offsetTop - threshold - 24) {
+            found = SECTION_IDS[i];
             break;
           }
         }
       }
-
-      if (!foundNavId) {
-        for (let j = sectionMap.length - 1; j >= 0; j--) {
-          const el = document.getElementById(sectionMap[j].id);
-          if (el && scrollY >= el.offsetTop - offsetThreshold - 20) {
-            foundNavId = sectionMap[j].navId;
-            break;
-          }
-        }
-      }
-
-      setActiveNavId(foundNavId);
+      setActiveSection(found);
     };
 
     let ticking = false;
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          onScrollSpy();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        onScrollSpy();
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', onScrollSpy, { passive: true });
     onScrollSpy();
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', onScrollSpy);
     };
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setFormStatus({
-        show: true,
-        type: 'error',
-        title: 'Incomplete Form',
-        desc: 'Please fill out your name, email, and message before sending.',
-      });
-      statusBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      return;
-    }
-
-    setIsLoading(true);
-    setFormStatus((prev) => ({ ...prev, show: false }));
-
-    const formData = new FormData();
-    formData.append('_subject', 'New Portfolio Contact Inquiry from impradeepkumargupta.github.io');
-    formData.append('_captcha', 'false');
-    formData.append('_template', 'table');
-    formData.append('_honey', honey);
-    formData.append('name', trimmedName);
-    formData.append('email', trimmedEmail);
-    formData.append('message', trimmedMessage);
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/impradeepkumargupta@gmail.com', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Server returned error');
-      }
-
-      await response.json();
-      setIsLoading(false);
-      setFormStatus({
-        show: true,
-        type: 'success',
-        title: 'Message Dispatched!',
-        desc: `Thank you, ${trimmedName}. Your message has been sent directly to impradeepkumargupta@gmail.com. I will reply to you as soon as possible.`,
-      });
-      setName('');
-      setEmail('');
-      setMessage('');
-      statusBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } catch {
-      setIsLoading(false);
-      setFormStatus({
-        show: true,
-        type: 'error',
-        title: 'Submission Failed',
-        desc: 'Could not deliver automatically via network. Please email me directly at impradeepkumargupta@gmail.com or reach out via LinkedIn.',
-      });
-      statusBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  };
-
-  const isDark = theme === 'dark';
-
   return (
-    <>
-      <header className="topbar" id="topbar">
-        <div className="topbar-inner" id="topbar-inner">
-          <a href="#" className="brand" id="brand-header" onClick={() => setMobileMenuOpen(false)}>
-            <span className="avatar" id="brand-avatar">PG</span>
-            <span className="brand-text">Pradeep Kumar Gupta</span>
-          </a>
-          <nav className="tabs" id="nav-tabs">
-            <a
-              href="#experience"
-              id="nav-link-experience"
-              className={activeNavId === 'nav-link-experience' ? 'active' : ''}
-            >
-              Experience
-            </a>
-            <a
-              href="#skills"
-              id="nav-link-skills"
-              className={activeNavId === 'nav-link-skills' ? 'active' : ''}
-            >
-              Skills
-            </a>
-            <a
-              href="#certs"
-              id="nav-link-certs"
-              className={activeNavId === 'nav-link-certs' ? 'active' : ''}
-            >
-              Certifications
-            </a>
-            <a
-              href="#education"
-              id="nav-link-education"
-              className={activeNavId === 'nav-link-education' ? 'active' : ''}
-            >
-              Education
-            </a>
-            <a
-              href="#contact"
-              id="nav-link-contact"
-              className={activeNavId === 'nav-link-contact' ? 'active' : ''}
-            >
-              Contact
-            </a>
-          </nav>
-          <div className="topbar-actions" id="topbar-actions">
-            <button
-              id="theme-toggle-btn"
-              className="theme-toggle-btn"
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              <svg
-                className="sun-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <svg
-                className="moon-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </button>
-            <a
-              className="btn primary"
-              id="resume-nav-btn"
-              href="Pradeep_Kumar_Gupta_Resume.pdf"
-              download="Pradeep_Kumar_Gupta_Resume.pdf"
-            >
-              Resume
-            </a>
-            <button
-              id="mobile-menu-btn"
-              className="mobile-menu-btn"
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              ) : (
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                  <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-              )}
-            </button>
-          </div>
-        </div>
-        <nav
-          id="mobile-nav-drawer"
-          className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
-          aria-label="Mobile Navigation"
-        >
-          <a
-            href="#experience"
-            className={activeNavId === 'nav-link-experience' ? 'active' : ''}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Experience</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#skills"
-            className={activeNavId === 'nav-link-skills' ? 'active' : ''}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Skills</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#certs"
-            className={activeNavId === 'nav-link-certs' ? 'active' : ''}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Certifications</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#education"
-            className={activeNavId === 'nav-link-education' ? 'active' : ''}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Education</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#availability"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Availability</span>
-            <span>→</span>
-          </a>
-          <a
-            href="#contact"
-            className={activeNavId === 'nav-link-contact' ? 'active' : ''}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <span>Contact</span>
-            <span>→</span>
-          </a>
-        </nav>
-      </header>
+    <div className="min-h-screen overflow-x-hidden bg-[var(--canvas)] text-[var(--ink)]">
+      <Header
+        activeSection={activeSection}
+        isDark={theme === 'dark'}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      />
 
-      <main className="wrap">
-        {/* HERO */}
-        <section className="hero" style={{ borderTop: 'none' }}>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">Cloud DevOps and Platform Engineer</div>
-              <h1>Pradeep Kumar Gupta</h1>
-              <p className="summary">
-                4+ years of experience operating production-grade GKE platforms, supporting 100+ microservices and 1,000+ nodes across 25+ projects. 
-                Specialized in Google Cloud, with a focus on infrastructure automation, container orchestration, deployment engineering, monitoring, troubleshooting, and cloud cost optimization. 
-                Google Cloud Certified Professional Cloud Architect.
-              </p>
-              <div className="cta-row">
-                <a
-                  className="btn primary"
-                  href="Pradeep_Kumar_Gupta_Resume.pdf"
-                  download="Pradeep_Kumar_Gupta_Resume.pdf"
-                >
-                  Download resume
-                </a>
-                <a
-                  className="btn"
-                  href="https://github.com/impradeepkumargupta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-                <a
-                  className="btn"
-                  href="https://linkedin.com/in/impradeepkumargupta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-
-            <div className="photo-frame">
-              {!imgError ? (
-                <img
-                  src={PROFILE_PHOTO_BASE64}
-                  alt="Pradeep Kumar Gupta"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'var(--blue-tint)',
-                    color: 'var(--blue)',
-                    fontSize: '48px',
-                    fontWeight: 700,
-                  }}
-                >
-                  PG
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* EXPERIENCE */}
-        <section id="experience">
-          <div className="sec-head">
-            <div className="sec-label">Career &amp; Growth</div>
-            <h2>Experience</h2>
-          </div>
-
-          <div className="job" id="job-ericsson">
-            <div className="job-top">
-              <div>
-                <div className="job-title">DevOps &amp; Cloud Engineer</div>
-                <div className="job-co">
-                  <a
-                    href="https://www.ericsson.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ericsson
-                  </a>{' '}
-                  — Delhi, India · 4+ years experience
-                </div>
-              </div>
-              <div className="job-time">Feb 2023 — Present</div>
-            </div>
-
-<ul>
-  <li>
-    Designed, implemented, and maintained cloud automation for production-grade
-    Kubernetes platforms on GKE, supporting 100+ microservices and 1,000+ nodes
-    across development, staging, and production environments.
-  </li>
-  <li>
-    Built and maintained CI/CD pipelines using Google Cloud Build, Cloud Deploy,
-    GitHub Actions, and Git-based workflows.
-  </li>
-  <li>
-    Provisioned and managed cloud infrastructure using Terraform across compute,
-    networking, Kubernetes, databases, and storage.
-  </li>
-  <li>
-    Implemented centralized monitoring, alerting, and logging using Cloud
-    Logging, Cloud Monitoring, ELK Stack, Grafana, and Zabbix to improve
-    platform reliability and performance.
-  </li>
-  <li>
-    Worked with GCP services including GKE, Compute Engine, Cloud SQL,
-    Cloud Storage, Pub/Sub, BigQuery, Cloud Functions, and IAM.
-  </li>
-  <li>
-    Troubleshot production issues across Kubernetes, Linux, networking,
-    containers, and distributed systems.
-  </li>
-  <li>
-    Reduced cloud infrastructure costs by approximately 30% through
-    resource rightsizing, optimization, autoscaling, and monitoring.
-  </li>
-  <li>
-    Contributed to migrating 250+ virtual machines from Kyndryl infrastructure
-    to GCP with minimal downtime.
-  </li>
-</ul>
-             <div className="job-stack">
-                <span className="chip">Google Cloud Platform (GCP)</span>
-                <span className="chip">GKE, Cloud Run &amp; Cloud Functions</span>
-                <span className="chip">Cloud Build, Cloud Deploy &amp; GitHub Actions</span>
-                <span className="chip">Artifact Registry &amp; JFrog Artifactory</span>
-                <span className="chip">Terraform &amp; Infrastructure as Code</span>
-                <span className="chip">Docker &amp; Kubernetes</span>
-                <span className="chip">Cloud Logging &amp; Cloud Monitoring</span>
-                <span className="chip">Grafana &amp; Zabbix</span>
-                <span className="chip">Python &amp; Bash Scripting</span>
-                <span className="chip">Linux (RHEL) &amp; Networking</span>
-                <span className="chip">Troubleshooting &amp; Cloud Cost Optimization</span>
-              </div>
-          </div>
-        </section>
-
-
-{/* SKILLS & ARCHITECTURE */}
-<section id="skills">
-  <div className="sec-head">
-    <div className="sec-label">Tech Stack</div>
-    <h2>Cloud &amp; Platform Engineering</h2>
-    <p className="sec-desc">
-      Technologies I use to build, automate, monitor, and operate reliable cloud platforms.
-    </p>
-  </div>
-
-  <div className="skill-grid">
-    <div className="skill-card">
-      <h3>Cloud &amp; Infrastructure</h3>
-      <ul className="skill-list">
-        <li>Google Cloud: GKE, Compute Engine, Cloud SQL</li>
-        <li>Cloud Storage, VPC, IAM &amp; Load Balancing</li>
-        <li>Terraform: Infrastructure as Code, Modules &amp; Remote State</li>
-        <li>Linux Administration: RHEL &amp; Ubuntu</li>
-        <li>Networking: TCP/IP, DNS, HTTP &amp; Routing</li>
-        <li>MySQL &amp; PostgreSQL Operations</li>
-      </ul>
-    </div>
-
-    <div className="skill-card">
-      <h3>DevOps &amp; Automation</h3>
-      <ul className="skill-list">
-        <li>Kubernetes, GKE, Docker &amp; Docker Compose</li>
-        <li>CI/CD: Cloud Build, Cloud Deploy &amp; Jenkins</li>
-        <li>GitHub Actions, Git &amp; Argo CD</li>
-        <li>Artifact Registry &amp; JFrog Artifactory</li>
-        <li>Ansible Configuration Management</li>
-        <li>Python &amp; Bash Scripting</li>
-      </ul>
-    </div>
-
-    <div className="skill-card">
-      <h3>Observability &amp; Reliability</h3>
-      <ul className="skill-list">
-        <li>Google Cloud Logging &amp; Cloud Monitoring</li>
-        <li>Grafana Dashboards, Metrics &amp; Alerting</li>
-        <li>Zabbix Infrastructure Monitoring</li>
-        <li>ELK Stack: Elasticsearch, Logstash &amp; Kibana</li>
-        <li>Incident Management, Troubleshooting &amp; RCA</li>
-        <li>Performance Monitoring &amp; Cloud Cost Optimization</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-        
-{/* CERTIFICATIONS */}
-<section id="certs">
-  <div className="sec-head">
-    <div className="sec-label">Credentials</div>
-    <h2>Certifications &amp; Language Proficiency</h2>
-  </div>
-
-  <div className="cert-grid">
-    <div className="cert">
-      <div className="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M20 6L9 17l-5-5" />
-        </svg>
-      </div>
-      <div>
-        <h4>Google Cloud — Professional Cloud Architect</h4>
-        <div className="issuer">Google · Issued Dec 2025 · Expires Dec 2027</div>
-        <div className="link-row">
-          <a
-            href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Verify on Credly →
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div className="cert">
-      <div className="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M20 6L9 17l-5-5" />
-        </svg>
-      </div>
-      <div>
-        <h4>Build Infrastructure with Terraform on Google Cloud</h4>
-        <div className="issuer">Google Cloud Skill Badge · Issued Aug 2024</div>
-      </div>
-    </div>
-
-    <div className="cert">
-      <div className="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M20 6L9 17l-5-5" />
-        </svg>
-      </div>
-      <div>
-        <h4>LFS169: Introduction to GitOps</h4>
-        <div className="issuer">The Linux Foundation · Issued May 2025</div>
-      </div>
-    </div>
-
-    <div className="cert">
-      <div className="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M20 6L9 17l-5-5" />
-        </svg>
-      </div>
-      <div>
-        <h4>IELTS Academic — Overall Score: 7.0 (C1)</h4>
-        <div className="issuer">IDP Education · Issued Sept 30, 2025</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-        {/* EDUCATION */}
-        <section id="education">
-          <div className="sec-head">
-            <div className="sec-label">Background</div>
-            <h2>Education</h2>
-          </div>
-          <div className="two-col">
-            <div className="edu-item">
-              <h4>Bachelor of Technology (B.Tech) in Computer Science and Engineering</h4>
-              <div className="school">
-                <a
-                >
-                  Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India 
-                </a>
-              </div>
-              <div className="meta">
-                <span>
-                  <h4>Duration: 2019 — 2023</h4>
-                </span>
-                <span>·</span>
-                
-              </div>
-              <div className="meta">
-                <span>
-                  <strong>Scholarship:</strong> COMPEX Fully Funded Scholarship by EdCIL (Embassy of
-                  India)
-                </span>
-              </div>
-              <div className="meta">
-                <span>
-                  Cloud Computing · Distributed Systems · Operating Systems · Computer Networks ·
-                  Databases · Algorithms
-                </span>
-              </div>
-            </div>
-            <div className="edu-item">
-              <h4>Higher Secondary (+2, Science)</h4>
-              <div className="school">
-                Tilottama Higher Secondary School, Butwal, Nepal
-              </div>
-              <div className="meta">
-                <span>
-                  <h4>Duration: 2017 — 2019</h4>
-                </span>
-                <span>·</span>
-            
-              </div>
-              <div className="meta">
-                <span>Physics · Chemistry · Mathematics · English</span>
-              </div>
-
-              <div className="edu-subblock">
-                <h4>Secondary School</h4>
-                <div className="school">
-                  Lord Gautam Buddha English Boarding High School, Thutipipal, Nepal
-                </div>
-                <div className="meta">
-                  <span>
-                    <h4>Passout: 2017</h4>
-                  </span>
-                  <span>·</span>
-                  
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ACHIEVEMENTS */}
-        <section id="achievements">
-          <div className="sec-head">
-            <div className="sec-label">Track Record</div>
-            <h2>Key Achievements</h2>
-          </div>
-          <ul className="ach-list">
-            <li>
-              <strong>Cloud Migration &amp; Cost Optimization:</strong> Contributed to migrating
-              250+ virtual machines from legacy infrastructure to GCP with minimal downtime,
-              achieving ~30% in infrastructure savings through autoscaling and resource
-              optimization.
-            </li>
-            <li>
-              <strong>Certified Cloud Architect:</strong> Google Cloud Certified Professional Cloud
-              Architect (
-              <a
-                href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Verify Badge ↗
-              </a>
-              ), demonstrating architectural mastery in scalable, resilient, and secure enterprise
-              GCP environments.
-            </li>
-            <li>
-              <strong>COMPEX Merit Scholarship:</strong> Awarded a fully funded
-              undergraduate engineering scholarship by EdCIL India and the Embassy of India
-              (Ministry of External Affairs) for outstanding academic merit.
-            </li>
-          </ul>
-        </section>
-
-        
-{/* AVAILABILITY */}
-<section id="availability" className="availability-section">
-  <div className="availability-card">
-    <div className="availability-main">
-      <div className="availability-badge">
-        <span className="status-dot"></span>
-        Open to New Opportunities
-      </div>
-
-      <h2>
-        Building reliable <span>Google Cloud platforms</span> worldwide.
-      </h2>
-
-      <p className="availability-description">
-        Open to international relocation with visa sponsorship and remote opportunities
-        in Cloud, DevOps, Platform Engineering, and SRE.
-      </p>
-
-      <div className="availability-actions">
-        <a href="#contact" className="availability-btn primary">
-          Let&apos;s connect
-          <span>↗</span>
-        </a>
-
-        <a href="#experience" className="availability-btn secondary">
-          View experience
-        </a>
-      </div>
-    </div>
-
-    <div className="availability-details">
-      <div className="detail-item">
-        <div className="detail-icon">4+</div>
-        <div>
-          <strong>4+ years of experience</strong>
-          <span>Production Cloud Platforms &amp; Kubernetes</span>
-        </div>
-      </div>
-
-      <div className="detail-item">
-        <div className="detail-icon">GCP</div>
-        <div>
-          <strong>Google Cloud Certified</strong>
-          <span>
-            <a
-              href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Professional Cloud Architect ↗
-            </a>
-          </span>
-        </div>
-      </div>
-
-      <div className="detail-item">
-        <div className="detail-icon">EN</div>
-        <div>
-          <strong>IELTS Overall 7.0</strong>
-          <span>C1 · Proficient English</span>
-        </div>
-      </div>
-
-      <div className="locations">
-        <span className="locations-label">Open to</span>
-        <div className="location-list">
-          <span>United States</span>
-          <span>·</span>
-          <span>Europe</span>
-          <span>·</span>
-          <span>Australia</span>
-          <span>·</span>
-          <span>Remote Worldwide</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-        {/* CONTACT */}
-        <section id="contact">
-          <div className="sec-head">
-            <div className="sec-label">Get in Touch</div>
-            <h2>Contact &amp; Verified Profiles</h2>
-          </div>
-
-          <div className="contact-layout">
-            {/* Left side: Direct connections & quick details */}
-            <div className="contact-info-col">
-              <p>
-               Open to Cloud, DevOps, Platform Engineering, and SRE opportunities worldwide.
-Available for international relocation, remote roles, and visa sponsorship.
-              </p>
-
-              <div className="contact-grid">
-                <a
-                  className="contact-card"
-                  href="mailto:impradeepkumargupta@gmail.com"
-                  id="contact-card-email"
-                >
-                  <span className="label">Email</span>
-                  <span className="val">impradeepkumargupta@gmail.com ↗</span>
-                </a>
-                <a
-                  className="contact-card"
-                  href="https://linkedin.com/in/impradeepkumargupta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="contact-card-linkedin"
-                >
-                  <span className="label">LinkedIn</span>
-                  <span className="val">linkedin.com/in/impradeepkumargupta ↗</span>
-                </a>
-                <a
-                  className="contact-card"
-                  href="https://github.com/impradeepkumargupta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="contact-card-github"
-                >
-                  <span className="label">GitHub</span>
-                  <span className="val">github.com/impradeepkumargupta ↗</span>
-                </a>
-                <a
-                  className="contact-card"
-                  href="https://instagram.com/pradeepgupta____"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="contact-card-instagram"
-                >
-                  <span className="label">Instagram</span>
-                  <span className="val">instagram.com/pradeepgupta____ ↗</span>
-                </a>
-              </div>
-
-              <div className="response-badge">
-                <span className="response-dot"></span>
-                <span>Quick response time · Usually replies within hours</span>
-              </div>
-            </div>
-
-            {/* Right side: Contact Form */}
-            <div className="contact-form-card" id="contact-form-wrapper">
-              <h3>Send a Message</h3>
-              <p className="form-subtitle">
-                Fill out the form below to send an inquiry directly to my inbox.
-              </p>
-
-              <div
-                ref={statusBoxRef}
-                id="form-status"
-                className={`form-status ${formStatus.show ? `show ${formStatus.type}` : ''}`}
-                role="alert"
-              >
-                {formStatus.type === 'success' ? (
-                  <svg
-                    className="status-icon-success"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                ) : (
-                  <svg
-                    className="status-icon-error"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                  </svg>
-                )}
-                <div className="status-content">
-                  <div className="status-title" style={{ fontWeight: 600 }}>
-                    {formStatus.title}
-                  </div>
-                  <div className="status-desc" style={{ fontSize: '13px', marginTop: '2px' }}>
-                    {formStatus.desc}
-                  </div>
-                </div>
-              </div>
-
-              <form
-                id="portfolio-contact-form"
-                action="https://formsubmit.co/ajax/impradeepkumargupta@gmail.com"
-                method="POST"
-                onSubmit={handleFormSubmit}
-              >
-                <input
-                  type="text"
-                  name="_honey"
-                  value={honey}
-                  onChange={(e) => setHoney(e.target.value)}
-                  style={{ display: 'none' }}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-
-                <div className="form-group">
-                  <label htmlFor="contact-name" className="form-label">
-                    Your Name <span className="req">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="name"
-                    className="form-control"
-                    placeholder="e.g. Full Name"
-                    required
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="contact-email" className="form-label">
-                    Email Address <span className="req">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    className="form-control"
-                    placeholder="yourmail@mail.com"
-                    required
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="contact-message" className="form-label">
-                    Message <span className="req">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    className="form-control"
-                    rows={4}
-                    placeholder="Hi Pradeep, I would like to discuss about an opportunity..."
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  id="contact-submit-btn"
-                  className="btn primary submit-btn"
-                  disabled={isLoading}
-                >
-                  {isLoading && <span className="spinner-icon" id="btn-spinner"></span>}
-                  <span className="btn-text" id="btn-text">
-                    {isLoading ? 'Sending...' : 'Send Message'}
-                  </span>
-                  {!isLoading && (
-                    <svg
-                      id="btn-icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="22" y1="2" x2="11" y2="13"></line>
-                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                  )}
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <footer>
-          <p>© 2026 Pradeep Kumar Gupta</p>
-        </footer>
+      <main>
+        <Hero />
+        <SkillsSection />
+        <ExperienceSection />
+        <AchievementsSection />
+        <EducationSection />
+        <CertificationsSection />
+        <ContactSection />
       </main>
-    </>
+
+      <footer className="border-t border-[var(--line)] py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:px-6 lg:px-8">
+          <p>© 2026 {PROFILE.name}</p>
+          <div className="flex items-center gap-3">
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)]">
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)]">
+              LinkedIn
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={`mailto:${PROFILE.email}`} className="hover:text-[var(--accent)]">
+              Email
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
