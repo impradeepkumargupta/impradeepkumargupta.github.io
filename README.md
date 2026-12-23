@@ -32,6 +32,6 @@
   </a>
 
   <br />
-  <sub>© 2026 Pradeep Kumar Gupta</sub>
+  <sub>© 2026 Pradeep Gupta</sub>
 
 </div>
