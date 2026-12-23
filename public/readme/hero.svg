@@ -59,13 +59,13 @@
     </clipPath>
   </defs>
 
-  <text x="24" y="58" class="eyebrow">Cloud DevOps and Platform Engineer</text>
+  <text x="24" y="58" class="eyebrow">Google Cloud | Cloud DevOps & Platform Engineer</text>
   <text x="24" y="112" class="h1">Pradeep Kumar Gupta</text>
 
-  <text x="24" y="156" class="body">4+ years running production-grade Kubernetes on GKE for a platform serving around</text>
-  <text x="24" y="182" class="body">1,000 customer nodes across 25+ projects. I build the infrastructure layer — cloud,</text>
-  <text x="24" y="208" class="body">containers, CI/CD, and work with development and application teams. Google Cloud</text>
-  <text x="24" y="234" class="body">Certified Professional Cloud Architect.</text>
+  <text x="24" y="156" class="body">Nearly 4 years building production-grade Google Cloud platforms, specializing</text>
+  <text x="24" y="182" class="body">in GKE, Kubernetes, Terraform, CI/CD, and observability. Supporting 100+</text>
+  <text x="24" y="208" class="body">microservices and 1,000+ nodes across 25+ projects, with a focus on reliability,</text>
+  <text x="24" y="234" class="body">production troubleshooting, and cloud cost optimization. Google Cloud Certified.</text>
 
   <!-- CTA Buttons -->
   <rect x="24" y="266" width="166" height="42" rx="21" class="btn-primary" />

@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 695" width="100%">
-  
   <defs>
     <style>
       .card { fill: #f8f9fa; stroke: #e8eaed; stroke-width: 1; }
@@ -31,6 +30,8 @@
       .divider { stroke: #e8eaed; stroke-width: 1; }
       .bullet-grey { fill: #80868b; }
       .bullet-blue { fill: #1a73e8; }
+      a { text-decoration: none; }
+      a:hover text { text-decoration: underline; }
       @media (prefers-color-scheme: dark) {
         .card { fill: #1a1c21; stroke: #2d3135; }
         .card-white { fill: #121316; stroke: #2d3135; }
@@ -61,7 +62,9 @@
   <rect x="24" y="112" width="492" height="248" rx="12" class="card" />
   <text x="50" y="146" class="h4">Bachelor of Technology (B.Tech) in Computer Science</text>
   <text x="50" y="166" class="h4">and Engineering</text>
-  <text x="50" y="190" class="body-sm">Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India ↗</text>
+  <a href="https://vit.ac.in/" target="_blank" rel="noopener noreferrer">
+    <text x="50" y="190" class="body-sm">Vellore Institute of Technology (VIT), Vellore, Tamil Nadu, India ↗</text>
+  </a>
   <text x="50" y="218" class="faint"><tspan class="text-bold">Duration:</tspan> 2019 — 2023   ·   <tspan class="text-bold">CGPA:</tspan> 7.92 / 10</text>
   <text x="50" y="244" class="faint"><tspan class="text-bold">Scholarship:</tspan> COMPEX Fully Funded Scholarship by EdCIL</text>
   <text x="50" y="262" class="faint">(Embassy of India)</text>
@@ -79,7 +82,7 @@
 
   <text x="590" y="260" class="h4">Secondary School (10th)</text>
   <text x="590" y="282" class="body-sm">Lord Gautam Buddha English Boarding High School, Thutipipal, Nepal</text>
-  <text x="590" y="308" class="faint"><tspan class="text-bold">Passout:</tspan> 2017   ·   <tspan class="text-bold">CGPA:</tspan> 3.75 / 4.00</text>
+  <text x="590" y="308" class="faint"><tspan class="text-bold">Graduated:</tspan> 2017   ·   <tspan class="text-bold">CGPA:</tspan> 3.75 / 4.00</text>
 
   <!-- Key Achievements -->
   <line x1="24" y1="396" x2="1056" y2="396" class="divider" />
@@ -87,16 +90,20 @@
   <text x="24" y="472" class="h2">Key Achievements</text>
 
   <circle cx="28" cy="505" r="3" class="bullet-blue" />
-  <text x="46" y="510" class="body"><tspan class="text-bold">Production Infrastructure at Scale:</tspan> Supported and operated enterprise cloud infrastructure serving 1,000+ customer</text>
-  <text x="46" y="532" class="body">nodes, orchestrating 100+ containerized microservices across Kubernetes (GKE) and Docker cluster environments.</text>
+  <text x="46" y="510" class="body"><tspan class="text-bold">Production Infrastructure at Scale:</tspan> Supported enterprise cloud infrastructure serving 1,000+ customer</text>
+  <text x="46" y="532" class="body">nodes, orchestrating 100+ containerized microservices across Kubernetes (GKE) and Docker clusters.</text>
 
   <circle cx="28" cy="563" r="3" class="bullet-blue" />
-  <text x="46" y="568" class="body"><tspan class="text-bold">Cloud Migration &amp; Cost Optimization:</tspan> Contributed to migrating 250+ virtual machines from legacy infrastructure to</text>
-  <text x="46" y="590" class="body">GCP with minimal downtime, achieving ~30% in infrastructure savings through autoscaling and resource optimization.</text>
+  <text x="46" y="568" class="body"><tspan class="text-bold">Cloud Migration &amp; Cost Optimization:</tspan> Contributed to migrating 250+ virtual machines to</text>
+  <text x="46" y="590" class="body">GCP with minimal downtime, reducing infrastructure costs by approximately 30% through autoscaling and optimization.</text>
 
   <circle cx="28" cy="621" r="3" class="bullet-blue" />
-  <text x="46" y="626" class="body"><tspan class="text-bold">Certified Cloud Architect:</tspan> Google Cloud Certified Professional Cloud Architect (<tspan class="link">Verify Badge ↗</tspan>), demonstrating</text>
-  <text x="46" y="648" class="body">architectural mastery in scalable, resilient, and secure enterprise GCP environments.</text>
+  <text x="46" y="626" class="body"><tspan class="text-bold">Certified Cloud Architect:</tspan> Google Cloud Professional Cloud Architect (</text>
+  <a href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9" target="_blank" rel="noopener noreferrer">
+    <text x="458" y="626" class="link">Verify Badge ↗</text>
+  </a>
+  <text x="548" y="626" class="body">), demonstrating</text>
+  <text x="46" y="648" class="body">expertise in designing scalable, resilient, and secure Google Cloud environments.</text>
 
   <circle cx="28" cy="679" r="3" class="bullet-blue" />
   <text x="46" y="684" class="body"><tspan class="text-bold">COMPEX Merit Scholarship:</tspan> Awarded a competitive, fully funded undergraduate engineering scholarship by EdCIL India.</text>
