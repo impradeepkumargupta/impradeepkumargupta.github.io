@@ -406,10 +406,9 @@ export default function App() {
               <div className="eyebrow">Cloud DevOps and Platform Engineer</div>
               <h1>Pradeep Kumar Gupta</h1>
               <p className="summary">
-                4+ years running production-grade Kubernetes on GKE for a platform serving around
-                1,000 nodes across 25+ projects. I build the infrastructure layer — cloud,
-                containers, CI/CD, and work with development and application teams. Google Cloud
-                Certified Professional Cloud Architect.
+                4+ years of experience operating production-grade GKE platforms, supporting 100+ microservices and 1,000+ nodes across 25+ projects. 
+                Specialized in Google Cloud, with a focus on infrastructure automation, container orchestration, deployment engineering, monitoring, troubleshooting, and cloud cost optimization. 
+                Google Cloud Certified Professional Cloud Architect.
               </p>
               <div className="cta-row">
                 <a
@@ -491,58 +490,59 @@ export default function App() {
               </div>
               <div className="job-time">Feb 2023 — Present</div>
             </div>
-            <ul>
-              <li>
-                Designed, implemented, and maintained cloud automation across production-grade
-                Kubernetes clusters on GKE, supporting 100+ microservices and 1,000+ customer nodes
-                across development, staging, and production environments.
-              </li>
-              <li>
-                Deployed and supported containerized applications with Kubernetes (GKE) and Docker
-                across 100+ services in collaboration with development and architecture teams.
-              </li>
-              <li>
-                Developed and managed CI/CD pipelines using GCP DevOps (Cloud Build, Artifact
-                Registry / Artifactory, Cloud Deploy) and GitHub Actions workflows to automate
-                build, test, and deployment for Java and Python applications.
-              </li>
-              <li>
-                Automated infrastructure provisioning and configuration management using Terraform across networking, compute, Kubernetes, databases, and storage.
-              </li>
-              <li>
-                Built centralized monitoring, alerting, and logging using Google Cloud Logging and Monitoring, Grafana, and Zabbix for platform reliability and performance
-                optimization.
-              </li>
-              <li>
-                Administered Linux (RHEL) systems and networking, filesystem, permissions, and distributed-system troubleshooting.
-              </li>
-              <li>
-                Applied DevSecOps practices — security validation and deployment standardization —
-                across CI/CD workflows.
-              </li>
-              <li>
-                Reduced cloud infrastructure costs by ~30% through rightsizing, resource
-                optimization, autoscaling, and monitoring-driven improvements.
-              </li>
-              <li>
-                Contributed to migrating 250+ virtual machines from Kyndryl infrastructure to GCP
-                with minimal downtime.
-              </li>
-            </ul>
-            <div className="job-stack">
-              <span className="chip">Google Cloud Platform (GCP)</span>
-              <span className="chip">GCP Services(CI/CD and artifacts (Cloud Build, Cloud Deploy, Artifact Registry), container and serverless runtimes (GKE, Cloud Run, Cloud Functions), observability (Cloud Logging, Cloud Monitoring, Cloud Trace).)</span>
-              <span className="chip">Terraform</span>
-              <span className="chip">Docker &amp; Kubernetes (GKE)</span>
-              <span className="chip">Cloud Build · Artifactory · Cloud Deploy</span>
-              <span className="chip">Git and GitHub Actions</span>
-              <span className="chip">Google Cloud Logging and Monitoring</span>
-              <span className="chip">Grafana and Zabbix</span>
-              <span className="chip">Python and Bash Scripting</span>
-              <span className="chip">Linux Systems Administration (RHEL) and Networking</span>
-            </div>
+
+<ul>
+  <li>
+    Designed, implemented, and maintained cloud automation for production-grade
+    Kubernetes platforms on GKE, supporting 100+ microservices and 1,000+ nodes
+    across development, staging, and production environments.
+  </li>
+  <li>
+    Built and maintained CI/CD pipelines using Google Cloud Build, Cloud Deploy,
+    GitHub Actions, and Git-based workflows.
+  </li>
+  <li>
+    Provisioned and managed cloud infrastructure using Terraform across compute,
+    networking, Kubernetes, databases, and storage.
+  </li>
+  <li>
+    Implemented centralized monitoring, alerting, and logging using Cloud
+    Logging, Cloud Monitoring, ELK Stack, Grafana, and Zabbix to improve
+    platform reliability and performance.
+  </li>
+  <li>
+    Worked with GCP services including GKE, Compute Engine, Cloud SQL,
+    Cloud Storage, Pub/Sub, BigQuery, Cloud Functions, and IAM.
+  </li>
+  <li>
+    Troubleshot production issues across Kubernetes, Linux, networking,
+    containers, and distributed systems.
+  </li>
+  <li>
+    Reduced cloud infrastructure costs by approximately 30% through
+    resource rightsizing, optimization, autoscaling, and monitoring.
+  </li>
+  <li>
+    Contributed to migrating 250+ virtual machines from Kyndryl infrastructure
+    to GCP with minimal downtime.
+  </li>
+</ul>
+             <div className="job-stack">
+                <span className="chip">Google Cloud Platform (GCP)</span>
+                <span className="chip">GKE, Cloud Run &amp; Cloud Functions</span>
+                <span className="chip">Cloud Build, Cloud Deploy &amp; GitHub Actions</span>
+                <span className="chip">Artifact Registry &amp; JFrog Artifactory</span>
+                <span className="chip">Terraform &amp; Infrastructure as Code</span>
+                <span className="chip">Docker &amp; Kubernetes</span>
+                <span className="chip">Cloud Logging &amp; Cloud Monitoring</span>
+                <span className="chip">Grafana &amp; Zabbix</span>
+                <span className="chip">Python &amp; Bash Scripting</span>
+                <span className="chip">Linux (RHEL) &amp; Networking</span>
+                <span className="chip">Troubleshooting &amp; Cloud Cost Optimization</span>
+              </div>
           </div>
         </section>
+
 
 {/* SKILLS & ARCHITECTURE */}
 <section id="skills">
@@ -550,7 +550,7 @@ export default function App() {
     <div className="sec-label">Tech Stack</div>
     <h2>Cloud &amp; Platform Engineering</h2>
     <p className="sec-desc">
-      Technologies I use to build, automate and operate cloud infrastructure.
+      Technologies I use to build, automate, monitor, and operate reliable cloud platforms.
     </p>
   </div>
 
@@ -558,126 +558,110 @@ export default function App() {
     <div className="skill-card">
       <h3>Cloud &amp; Infrastructure</h3>
       <ul className="skill-list">
-        <li>GCP: GKE, Compute Engine, Cloud SQL</li>
-        <li>Cloud Storage, IAM &amp; VPC</li>
-        <li>Linux: RHEL &amp; Ubuntu</li>
+        <li>Google Cloud: GKE, Compute Engine, Cloud SQL</li>
+        <li>Cloud Storage, VPC, IAM &amp; Load Balancing</li>
+        <li>Terraform: Infrastructure as Code, Modules &amp; Remote State</li>
+        <li>Linux Administration: RHEL &amp; Ubuntu</li>
+        <li>Networking: TCP/IP, DNS, HTTP &amp; Routing</li>
+        <li>MySQL &amp; PostgreSQL Operations</li>
       </ul>
     </div>
 
     <div className="skill-card">
-      <h3>Kubernetes &amp; Containers</h3>
+      <h3>DevOps &amp; Automation</h3>
       <ul className="skill-list">
-        <li>Kubernetes: GKE Standard &amp; Autopilot</li>
-        <li>Docker, Compose &amp; Swarm</li>
-        <li>Helm, Containerd &amp; Ingress</li>
-        <li>Deployments &amp; Autoscaling</li>
-      </ul>
-    </div>
-
-    <div className="skill-card">
-      <h3>IaC &amp; Automation</h3>
-      <ul className="skill-list">
-        <li>Terraform: Modules &amp; Remote State</li>
+        <li>Kubernetes, GKE, Docker &amp; Docker Compose</li>
+        <li>CI/CD: Cloud Build, Cloud Deploy &amp; Jenkins</li>
+        <li>GitHub Actions, Git &amp; Argo CD</li>
+        <li>Artifact Registry &amp; JFrog Artifactory</li>
         <li>Ansible Configuration Management</li>
         <li>Python &amp; Bash Scripting</li>
-        <li>Infrastructure Automation</li>
-      </ul>
-    </div>
-
-    <div className="skill-card">
-      <h3>CI/CD &amp; GitOps</h3>
-      <ul className="skill-list">
-        <li>Cloud Build, Cloud Deploy &amp; Jenkins</li>
-        <li>GitHub Actions &amp; Argo CD</li>
-        <li>Git &amp; Version Control</li>
-        <li>Artifact Registry &amp; Artifactory</li>
       </ul>
     </div>
 
     <div className="skill-card">
       <h3>Observability &amp; Reliability</h3>
       <ul className="skill-list">
-        <li>Google Cloud Logging and Monitoring</li>
-        <li>Grafana Dashboards &amp; Alerting</li>
+        <li>Google Cloud Logging &amp; Cloud Monitoring</li>
+        <li>Grafana Dashboards, Metrics &amp; Alerting</li>
         <li>Zabbix Infrastructure Monitoring</li>
-        <li>Logs &amp; Incident Troubleshooting, Resolutions and RCA</li>
-      </ul>
-    </div>
-
-    <div className="skill-card">
-      <h3>Networking &amp; Security</h3>
-      <ul className="skill-list">
-        <li>TCP/IP, DNS, HTTP &amp; Routing</li>
-        <li>VPC, Load Balancing &amp; Firewalls</li>
-        <li>IAM &amp; Least-Privilege Access</li>
-        <li>MySQL &amp; PostgreSQL Operations</li>
+        <li>ELK Stack: Elasticsearch, Logstash &amp; Kibana</li>
+        <li>Incident Management, Troubleshooting &amp; RCA</li>
+        <li>Performance Monitoring &amp; Cloud Cost Optimization</li>
       </ul>
     </div>
   </div>
 </section>
 
-        {/* CERTIFICATIONS */}
-        <section id="certs">
-          <div className="sec-head">
-            <div className="sec-label">Credentials</div>
-            <h2>Certifications &amp; Language Proficiency</h2>
-          </div>
-          <div className="cert-grid">
-            <div className="cert">
-              <div className="mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <div>
-                <h4>Google Cloud — Professional Cloud Architect</h4>
-                <div className="issuer">Google · Issued Dec 2025 · Expires Dec 2027</div>
-                <div className="link-row">
-                  <a
-                    href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Verify on Credly →
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="cert">
-              <div className="mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <div>
-                <h4>Build Infrastructure with Terraform on Google Cloud</h4>
-                <div className="issuer">Google Cloud Skill Badge · Issued Aug 2024</div>
-              </div>
-            </div>
-            <div className="cert">
-              <div className="mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <div>
-                <h4>LFS169: Introduction to GitOps</h4>
-                <div className="issuer">The Linux Foundation · Issued May 2025</div>
-              </div>
-            </div>
-            <div className="cert">
-              <div className="mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <div>
-                <h4>IELTS Academic — Overall Score: 7.0 (C1)</h4>
-                <div className="issuer">IDP Education · Issued Sept 30, 2025</div>
-              </div>
-            </div>
-          </div>
-        </section>
+
+        
+{/* CERTIFICATIONS */}
+<section id="certs">
+  <div className="sec-head">
+    <div className="sec-label">Credentials</div>
+    <h2>Certifications &amp; Language Proficiency</h2>
+  </div>
+
+  <div className="cert-grid">
+    <div className="cert">
+      <div className="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <div>
+        <h4>Google Cloud — Professional Cloud Architect</h4>
+        <div className="issuer">Google · Issued Dec 2025 · Expires Dec 2027</div>
+        <div className="link-row">
+          <a
+            href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Verify on Credly →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div className="cert">
+      <div className="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <div>
+        <h4>Build Infrastructure with Terraform on Google Cloud</h4>
+        <div className="issuer">Google Cloud Skill Badge · Issued Aug 2024</div>
+      </div>
+    </div>
+
+    <div className="cert">
+      <div className="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <div>
+        <h4>LFS169: Introduction to GitOps</h4>
+        <div className="issuer">The Linux Foundation · Issued May 2025</div>
+      </div>
+    </div>
+
+    <div className="cert">
+      <div className="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <div>
+        <h4>IELTS Academic — Overall Score: 7.0 (C1)</h4>
+        <div className="issuer">IDP Education · Issued Sept 30, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
         {/* EDUCATION */}
         <section id="education">
@@ -699,9 +683,7 @@ export default function App() {
                   <h4>Duration: 2019 — 2023</h4>
                 </span>
                 <span>·</span>
-                <span>
-                  <sh4>CGPA: 7.92 / 10</h4>
-                </span>
+                
               </div>
               <div className="meta">
                 <span>
@@ -726,9 +708,7 @@ export default function App() {
                   <h4>Duration: 2017 — 2019</h4>
                 </span>
                 <span>·</span>
-                <span>
-                  <h4>CGPA: 3.61 / 4.00</h4>
-                </span>
+            
               </div>
               <div className="meta">
                 <span>Physics · Chemistry · Mathematics · English</span>
@@ -744,9 +724,7 @@ export default function App() {
                     <h4>Passout: 2017</h4>
                   </span>
                   <span>·</span>
-                  <span>
-                    <h4>CGPA: 3.75 / 4.00</h4>
-                  </span>
+                  
                 </div>
               </div>
             </div>
@@ -760,11 +738,6 @@ export default function App() {
             <h2>Key Achievements</h2>
           </div>
           <ul className="ach-list">
-            <li>
-              <strong>Production Infrastructure at Scale:</strong> Supported and operated enterprise
-              cloud infrastructure serving 1,000+ nodes, orchestrating 100+ containerized
-              microservices across Kubernetes (GKE) and Docker cluster environments.
-            </li>
             <li>
               <strong>Cloud Migration &amp; Cost Optimization:</strong> Contributed to migrating
               250+ virtual machines from legacy infrastructure to GCP with minimal downtime,
@@ -792,85 +765,86 @@ export default function App() {
           </ul>
         </section>
 
-        {/* AVAILABILITY */}
-        <section id="availability" className="availability-section">
-          <div className="availability-card">
-            <div className="availability-main">
-              <div className="availability-badge">
-                <span className="status-dot"></span>
-                Open to New opportunities
-              </div>
+        
+{/* AVAILABILITY */}
+<section id="availability" className="availability-section">
+  <div className="availability-card">
+    <div className="availability-main">
+      <div className="availability-badge">
+        <span className="status-dot"></span>
+        Open to New Opportunities
+      </div>
 
-              <h2>
-                Ready to build reliable <span>Google cloud platforms and Solutions</span> anywhere.
-              </h2>
+      <h2>
+        Building reliable <span>Google Cloud platforms</span> worldwide.
+      </h2>
 
-              <p className="availability-description">
-                Open to visa-sponsored relocation and remote worldwide opportunities in Cloud DevOps,
-  Platform, and Site Reliability Engineering (SRE).
-              </p>
+      <p className="availability-description">
+        Open to international relocation with visa sponsorship and remote opportunities
+        in Cloud, DevOps, Platform Engineering, and SRE.
+      </p>
 
-              <div className="availability-actions">
-                <a href="#contact" className="availability-btn primary">
-                  Let&apos;s connect
-                  <span>↗</span>
-                </a>
+      <div className="availability-actions">
+        <a href="#contact" className="availability-btn primary">
+          Let&apos;s connect
+          <span>↗</span>
+        </a>
 
-                <a href="#experience" className="availability-btn secondary">
-                  View experience
-                </a>
-              </div>
-            </div>
+        <a href="#experience" className="availability-btn secondary">
+          View experience
+        </a>
+      </div>
+    </div>
 
-            <div className="availability-details">
-              <div className="detail-item">
-                <div className="detail-icon">4+</div>
-                <div>
-                  <strong>4+ years (Feb 2023 – Present)</strong>
-                  <span>Production Cloud Platform and Kubernetes</span>
-                </div>
-              </div>
+    <div className="availability-details">
+      <div className="detail-item">
+        <div className="detail-icon">4+</div>
+        <div>
+          <strong>4+ years of experience</strong>
+          <span>Production Cloud Platforms &amp; Kubernetes</span>
+        </div>
+      </div>
 
-              <div className="detail-item">
-                <div className="detail-icon">GCP</div>
-                <div>
-                  <strong>Google Cloud Certified</strong>
-                  <span>
-                    <a
-                      href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Professional Cloud Architect ↗
-                    </a>
-                  </span>
-                </div>
-              </div>
+      <div className="detail-item">
+        <div className="detail-icon">GCP</div>
+        <div>
+          <strong>Google Cloud Certified</strong>
+          <span>
+            <a
+              href="https://www.credly.com/badges/7b92f87b-9654-437b-aee3-d9dad3865bf9"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Professional Cloud Architect ↗
+            </a>
+          </span>
+        </div>
+      </div>
 
-              <div className="detail-item">
-                <div className="detail-icon">EN</div>
-                <div>
-                  <strong>IELTS Overall 7.0 (Sept 30, 2025)</strong>
-                  <span>C1 · Proficient English</span>
-                </div>
-              </div>
+      <div className="detail-item">
+        <div className="detail-icon">EN</div>
+        <div>
+          <strong>IELTS Overall 7.0</strong>
+          <span>C1 · Proficient English</span>
+        </div>
+      </div>
 
-              <div className="locations">
-                <span className="locations-label">Open to</span>
+      <div className="locations">
+        <span className="locations-label">Open to</span>
+        <div className="location-list">
+          <span>United States</span>
+          <span>·</span>
+          <span>Europe</span>
+          <span>·</span>
+          <span>Australia</span>
+          <span>·</span>
+          <span>Remote Worldwide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div className="location-list">
-                  <span>United States</span>
-                  <span>·</span>
-                  <span>European Union</span>
-                  <span>·</span>
-                  <span>Australia</span>
-                  <span>·</span>
-                  <span>Remote Worldwide</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* CONTACT */}
         <section id="contact">
@@ -883,10 +857,8 @@ export default function App() {
             {/* Left side: Direct connections & quick details */}
             <div className="contact-info-col">
               <p>
-                I am actively available for Platform Engineering, Cloud &amp; DevOps roles,
-                Master’s in Computer Science / Information Technology admissions, and international
-                sponsorship opportunities. All profile and credential links below are directly
-                clickable and verifiable.
+               Open to Cloud, DevOps, Platform Engineering, and SRE opportunities worldwide.
+Available for international relocation, remote roles, and visa sponsorship.
               </p>
 
               <div className="contact-grid">
@@ -1007,7 +979,7 @@ export default function App() {
                     id="contact-name"
                     name="name"
                     className="form-control"
-                    placeholder="e.g. Pradeep Gupta"
+                    placeholder="e.g. Full Name"
                     required
                     autoComplete="name"
                     value={name}
@@ -1024,7 +996,7 @@ export default function App() {
                     id="contact-email"
                     name="email"
                     className="form-control"
-                    placeholder="impradeepkumargupta@gmail.com"
+                    placeholder="yourmail@mail.com"
                     required
                     autoComplete="email"
                     value={email}
@@ -1041,7 +1013,7 @@ export default function App() {
                     name="message"
                     className="form-control"
                     rows={4}
-                    placeholder="Hi Pradeep, I would like to discuss about an opportunity or project..."
+                    placeholder="Hi Pradeep, I would like to discuss about an opportunity..."
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
